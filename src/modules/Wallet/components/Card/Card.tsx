@@ -1,11 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
-import { useThemeColors } from '../../../../core/theme/useThemeColors';
 import { Typography } from '../../../../components/Typography/Typography';
 import { styles } from './Card.styles';
-import { maskCardNumber } from '../../../../utils/maskCardNumber';
+import { useCard } from './Card.hook';
 
 type CardType = 'green' | 'black';
+
 interface CardProps {
   type: CardType;
   title: string;
@@ -23,12 +23,11 @@ export const Card = ({
   validity,
   disabled = false,
 }: CardProps) => {
-  const colors = useThemeColors();
-
-  const isGreen = type === 'green';
-  const backgroundColor = isGreen ? colors.greenLight : colors.black;
-  const textColor = isGreen ? colors.greyDark : colors.white;
-  const opacity = disabled ? 0.75 : 1;
+  const { backgroundColor, textColor, opacity, maskedNumber } = useCard(
+    type,
+    number,
+    disabled
+  );
 
   return (
     <View style={[styles.container, { backgroundColor, opacity }]}>
@@ -40,9 +39,9 @@ export const Card = ({
         <Typography variant="p" color={textColor} align="left">
           {name}
         </Typography>
-        
-       <Typography variant="p-small" color={textColor} align="left">
-          {maskCardNumber(number)}
+
+        <Typography variant="p-small" color={textColor} align="left">
+          {maskedNumber}
         </Typography>
 
         <Typography variant="p-small" color={textColor} align="left">

@@ -7,7 +7,7 @@ import { useThemeColors } from '../../core/theme/useThemeColors';
 import { Typography } from '../Typography/Typography';
 import { styles } from './Header.styles';
 import { Grid } from '../Grid/Grid';
-import { GridItem } from '../Grid/GridItem';
+import { GridItem } from '../Grid/GridItem/GridItem';
 
 export type HeaderVariant = 'primary' | 'secondary';
 
@@ -97,7 +97,6 @@ const HeaderPrimary = ({
 
   );
 };
-
 
 const HeaderSecondary = ({
   title,

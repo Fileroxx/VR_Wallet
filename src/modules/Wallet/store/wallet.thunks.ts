@@ -1,7 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { Card } from '../types/Wallet.types';
-import { WalletService } from '../../../services/wallet/wallet-service';
+import { WalletService } from '../services/wallet-service';
 
 export const getAllCards = createAsyncThunk<Card[]>(
   'wallet/getAll',

@@ -4,7 +4,7 @@ import { styles } from './Button.styles';
 import { useThemeColors } from '../../core/theme/useThemeColors';
 import { Typography } from '../Typography/Typography';
 
-type ButtonVariant = 'default' | 'disabled' | 'secondary';
+type ButtonVariant = 'default' | 'disabled' | 'secondary' | 'link';
 
 interface ButtonProps extends TouchableOpacityProps {
   title: string;
@@ -33,6 +33,11 @@ export const Button = ({
           backgroundColor: colors.greenLight,
           textColor: colors.blueDark,
         };
+      case 'link':
+        return {
+          backgroundColor: colors.transparent,
+          textColor: colors.white,
+        }
       default:
         return {
           backgroundColor: colors.blueLight,
@@ -51,6 +56,7 @@ export const Button = ({
 
   return (
     <TouchableOpacity
+      accessibilityRole="button"
       style={[styles.buttonBase, dynamicStyle, style]}
       activeOpacity={variant === 'disabled' ? 1 : 0.8}
       disabled={variant === 'disabled'}

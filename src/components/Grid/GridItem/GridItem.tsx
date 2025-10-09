@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, ViewProps } from 'react-native';
+import { useGridItem } from './GridItem.hook';
 
 interface GridItemProps extends ViewProps {
   col?: number;
@@ -7,13 +8,10 @@ interface GridItemProps extends ViewProps {
 }
 
 export const GridItem = ({ col = 12, style, children, ...rest }: GridItemProps) => {
-  const widthPercent = (col / 12) * 100;
+  const { gridItemStyle } = useGridItem(col);
 
   return (
-    <View
-      style={[{ width: `${widthPercent}%`, flexGrow: 0, flexShrink: 0 }, style]}
-      {...rest}
-    >
+    <View style={[gridItemStyle, style]} {...rest}>
       {children}
     </View>
   );

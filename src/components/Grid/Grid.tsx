@@ -1,6 +1,7 @@
-import React, { ReactElement } from 'react';
+import React from 'react';
 import { View, ViewProps } from 'react-native';
 import { styles } from './Grid.styles';
+import { useGrid } from './Grid.hook';
 
 interface GridProps extends ViewProps {
   gap?: number;
@@ -17,32 +18,11 @@ export const Grid = ({
   children,
   ...rest
 }: GridProps) => {
-
-  const spacedChildren = React.Children.map(children, (child) => {
-    if (!React.isValidElement(child)) return child;
-
-    const element = child as ReactElement<{ style?: any }>;
-
-    return React.cloneElement(element, {
-      style: [
-        { paddingHorizontal: gap / 2, paddingVertical: gap / 2 },
-        element.props?.style,
-      ],
-    });
-  });
+  const { spacedChildren, gridStyle } = useGrid(children, gap, align, justify);
 
   return (
     <View
-      style={[
-        styles.grid,
-        {
-          alignItems: align,
-          justifyContent: justify,
-          marginHorizontal: -gap / 2,
-          marginVertical: -gap / 2,
-        },
-        style,
-      ]}
+      style={[styles.grid, gridStyle, style]}
       {...rest}
     >
       {spacedChildren}

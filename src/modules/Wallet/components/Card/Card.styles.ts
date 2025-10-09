@@ -8,7 +8,13 @@ export const styles = StyleSheet.create({
     height: 180,
     justifyContent: 'center',
     alignItems: 'stretch',
-    width: 350
+    width: 350,
+    
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 6 },
+    shadowRadius: 8,
+    elevation: 10,
   },
   infoArea: {
     marginTop: 24,

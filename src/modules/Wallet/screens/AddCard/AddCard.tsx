@@ -3,13 +3,16 @@ import { Container } from '../../../../components/Container/Container';
 import { Typography } from '../../../../components/Typography/Typography';
 import { Button } from '../../../../components/Button/Button';
 import { Grid } from '../../../../components/Grid/Grid';
-import { GridItem } from '../../../../components/Grid/GridItem';
+import { GridItem } from '../../../../components/Grid/GridItem/GridItem';
 import { Input } from '../../../../components/Input/Input';
 import { Background } from '../../theme/WalletBackground';
 import { useAddCard } from './AddCard.hook';
 import { InputMaskType } from '../../../../components/Input/Input.hook';
 import { Card as WalletCard } from '../../components/Card/Card';
 import { Header } from '../../../../components/Header';
+import { WALLET_SCREENS } from '../../routes/Wallet.routes';
+import CameraCircle from '../../../../assets/icons/camera_circle_blue_icon.svg';
+
 
 const AddCard = () => {
   const {
@@ -57,7 +60,7 @@ const AddCard = () => {
               <Button
                 title="avançar"
                 variant="default"
-                onPress={() => navigation.navigate('Splash' as never)}
+                onPress={() => navigation.navigate(WALLET_SCREENS.CARD_LIST)}
               />
             </GridItem>
           </Grid>
@@ -88,6 +91,7 @@ const AddCard = () => {
               placeholder="0000 0000 0000 0000"
               value={numberInput.text}
               onChangeText={numberInput.handleChange}
+              leftIcon={CameraCircle}
             />
           </GridItem>
 

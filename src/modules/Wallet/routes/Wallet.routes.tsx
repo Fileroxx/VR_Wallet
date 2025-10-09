@@ -4,7 +4,6 @@ import AddCard from '../screens/AddCard/AddCard';
 import Home from '../screens/Home/Home';
 import Splash from '../screens/Splash/Splash';
 import CardList from '../screens/CardList/CardList';
-import Payment from '../screens/Payment/Payment';
 
 export enum WALLET_SCREENS {
   SPLASH = 'WALLET_SPLASH',
@@ -59,14 +58,6 @@ export default function WalletRoutes() {
             options={{
               headerShown: false
             }} 
-          />
-
-          <Stack.Screen 
-            name={WALLET_SCREENS.PAYMENT} 
-            component={Payment} 
-            options={{
-              headerShown: false
-            }}
           />
       </Stack.Navigator>
   );

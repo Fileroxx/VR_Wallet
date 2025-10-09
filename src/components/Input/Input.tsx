@@ -51,7 +51,7 @@ export const Input = ({
       >
         {LeftIcon && (
           <View style={styles.iconLeft}>
-            <LeftIcon width={20} height={20} fill={colors.greyDark} />
+            <LeftIcon width={35} height={35} fill={colors.greyDark} />
           </View>
         )}
 

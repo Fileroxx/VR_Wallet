@@ -1,5 +1,5 @@
-import { Card } from "../../modules/Wallet/types/Wallet.types";
-import api from "../api";
+import { Card } from "../types/Wallet.types";
+import api from "../../../services/api";
 
 export const WalletService = {
   async getAll(): Promise<Card[]> {

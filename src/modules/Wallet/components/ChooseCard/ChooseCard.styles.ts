@@ -19,6 +19,8 @@ export const styles = StyleSheet.create({
   },
 
   focusCard: {
+    flex: 1,
+    width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -33,9 +35,10 @@ export const styles = StyleSheet.create({
 
   bottomList: {
     position: 'absolute',
-    bottom: -30,
+    bottom: -100,
     width: '100%',
     alignItems: 'center',
-    gap: 16,
+    justifyContent: 'flex-end',
+    paddingBottom: 16,
   },
 });

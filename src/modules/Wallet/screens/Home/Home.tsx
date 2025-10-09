@@ -3,14 +3,12 @@ import { Container } from '../../../../components/Container/Container';
 import { Typography } from '../../../../components/Typography/Typography';
 import { Button } from '../../../../components/Button/Button';
 import { Grid } from '../../../../components/Grid/Grid';
-import { GridItem } from '../../../../components/Grid/GridItem';
+import { GridItem } from '../../../../components/Grid/GridItem/GridItem';
 import { useWalletHomeHook } from './Home.hook';
 import { Background } from '../../theme/WalletBackground';
-import { Header } from '../../../../components/Header';
-import { WALLET_SCREENS } from '../../routes/Wallet.routes';
 
 const Home = () => {
-  const { handleGoToCardList, handleGoToAddCard, navigation } = useWalletHomeHook();
+  const { handleGoToCardList, handleGoToAddCard } = useWalletHomeHook();
 
   return (
     <Background variant='default'>
