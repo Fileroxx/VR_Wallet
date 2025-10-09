@@ -17,5 +17,6 @@ export const useWalletHomeHook = () => {
   return {
     handleGoToCardList,
     handleGoToAddCard,
+    navigation
   };
 };

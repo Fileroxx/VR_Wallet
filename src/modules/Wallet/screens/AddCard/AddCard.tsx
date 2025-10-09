@@ -5,58 +5,133 @@ import { Button } from '../../../../components/Button/Button';
 import { Grid } from '../../../../components/Grid/Grid';
 import { GridItem } from '../../../../components/Grid/GridItem';
 import { Input } from '../../../../components/Input/Input';
-import { InputMaskType } from '../../../../components/Input/Input.hook';
 import { Background } from '../../theme/WalletBackground';
+import { useAddCard } from './AddCard.hook';
+import { InputMaskType } from '../../../../components/Input/Input.hook';
+import { Card as WalletCard } from '../../components/Card/Card';
+import { Header } from '../../../../components/Header';
 
 const AddCard = () => {
+  const {
+    step,
+    createdCard,
+    nameInput,
+    numberInput,
+    cvvInput,
+    dateInput,
+    handleSubmit,
+    loading,
+    isValid,
+    navigation
+  } = useAddCard();
+  if (step === 'success' && createdCard) {
+    return (
+      <Background>
+        <Header
+          variant="secondary"
+          title="cadastro"
+          onBack={() => navigation.goBack()}
+        />
+
+        <Container>
+          <Grid gap={20}>
+            <GridItem>
+              <Typography variant="h1">Wallet Test</Typography>
+            </GridItem>
+
+            <GridItem>
+              <Typography variant="h4">Cartão cadastrado com sucesso!</Typography>
+            </GridItem>
+
+            <GridItem>
+              <WalletCard
+                type="black"
+                title="Black Card"
+                name={createdCard.name}
+                number={createdCard.number}
+                validity={createdCard.validate}
+              />
+            </GridItem>
+
+            <GridItem>
+              <Button
+                title="avançar"
+                variant="default"
+                onPress={() => navigation.navigate('Splash' as never)}
+              />
+            </GridItem>
+          </Grid>
+        </Container>
+      </Background>
+    );
+  }
+
   return (
     <Background>
+
+      <Header
+        variant="secondary"
+        title="cadastro"
+        onBack={() => navigation.goBack()}
+      />
+
       <Container>
         <Grid gap={20}>
-            <GridItem>
-                <Typography variant='h1'>Wallet Test</Typography>
-            </GridItem>
+          <GridItem>
+            <Typography variant="h1">Wallet Test</Typography>
+          </GridItem>
 
-            <GridItem>
-              <Input
-                label='número do cartão'
-                mask={InputMaskType.CARD_NUMBER}
-                placeholder=''
-              />
-            </GridItem>
+          <GridItem>
+            <Input
+              label="número do cartão"
+              mask={InputMaskType.CARD_NUMBER}
+              placeholder="0000 0000 0000 0000"
+              value={numberInput.text}
+              onChangeText={numberInput.handleChange}
+            />
+          </GridItem>
 
-            <GridItem>
-              <Input
-                label='nome do titular do cartão'
-                mask={InputMaskType.NONE}
-                placeholder=''
-              />
-            </GridItem>
+          <GridItem>
+            <Input
+              label="nome do titular"
+              mask={InputMaskType.NONE}
+              placeholder="Nome impresso no cartão"
+              value={nameInput.text}
+              onChangeText={nameInput.handleChange}
+            />
+          </GridItem>
 
-            <GridItem col={6}>
-              <Input
-                label="Validade"
-                mask={InputMaskType.DATE}
-                placeholder="00/00"
-              />
-            </GridItem>
+          <GridItem col={6}>
+            <Input
+              label="validade"
+              mask={InputMaskType.DATE}
+              placeholder="00/00"
+              value={dateInput.text}
+              onChangeText={dateInput.handleChange}
+            />
+          </GridItem>
 
-            <GridItem col={6}>
-              <Input
-                label="código de segurança"
-                mask={InputMaskType.CVV}
-                placeholder="000"
-              />
-            </GridItem>
+          <GridItem col={6}>
+            <Input
+              label="código de segurança"
+              mask={InputMaskType.CVV}
+              placeholder="000"
+              value={cvvInput.text}
+              onChangeText={cvvInput.handleChange}
+            />
+          </GridItem>
 
-            <GridItem>
-                <Button variant='disabled' title='avançar' />
-            </GridItem>
+          <GridItem>
+            <Button
+              title="avançar"
+              variant={isValid && !loading ? 'default' : 'disabled'}
+              onPress={handleSubmit}
+            />
+          </GridItem>
         </Grid>
       </Container>
     </Background>
-
-  )
-}
+  );
+};
 
 export default AddCard;

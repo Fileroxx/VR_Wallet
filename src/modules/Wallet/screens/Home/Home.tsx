@@ -6,9 +6,11 @@ import { Grid } from '../../../../components/Grid/Grid';
 import { GridItem } from '../../../../components/Grid/GridItem';
 import { useWalletHomeHook } from './Home.hook';
 import { Background } from '../../theme/WalletBackground';
+import { Header } from '../../../../components/Header';
+import { WALLET_SCREENS } from '../../routes/Wallet.routes';
 
 const Home = () => {
-  const { handleGoToCardList, handleGoToAddCard } = useWalletHomeHook();
+  const { handleGoToCardList, handleGoToAddCard, navigation } = useWalletHomeHook();
 
   return (
     <Background variant='default'>
@@ -21,13 +23,13 @@ const Home = () => {
           </GridItem>
 
           <GridItem>
-            <Button title="Meus cartões" onPress={handleGoToCardList} />
+            <Button title="meus cartões" onPress={handleGoToCardList} />
           </GridItem>
 
           <GridItem>
             <Button
               variant="secondary"
-              title="Cadastrar cartão"
+              title="cadastrar cartão"
               onPress={handleGoToAddCard}
             />
           </GridItem>

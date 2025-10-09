@@ -9,11 +9,15 @@ export enum InputMaskType {
 
 interface InputMaskStrategy {
   format(value: string): string;
+  isFilled?(value: string): boolean;
 }
 
 class NoneMask implements InputMaskStrategy {
   format(value: string) {
     return value;
+  }
+  isFilled(value: string) {
+    return value.trim().length > 0;
   }
 }
 
@@ -24,11 +28,17 @@ class DateMask implements InputMaskStrategy {
       .slice(0, 4)
       .replace(/(\d{2})(\d{0,2})/, '$1/$2');
   }
+  isFilled(value: string) {
+    return /^\d{2}\/\d{2}$/.test(value);
+  }
 }
 
 class CvvMask implements InputMaskStrategy {
   format(value: string) {
     return value.replace(/\D/g, '').slice(0, 3);
+  }
+  isFilled(value: string) {
+    return value.replace(/\D/g, '').length === 3;
   }
 }
 
@@ -38,6 +48,9 @@ class CardNumberMask implements InputMaskStrategy {
       .replace(/\D/g, '')
       .slice(0, 16)
       .replace(/(\d{4})(?=\d)/g, '$1 ');
+  }
+  isFilled(value: string) {
+    return value.replace(/\D/g, '').length === 16;
   }
 }
 
@@ -64,8 +77,11 @@ export const useInputHook = (maskType: InputMaskType, initialValue?: string) => 
     onChangeText?.(formatted);
   };
 
+  const isFilled = maskStrategy.isFilled?.(text) ?? text.trim().length > 0;
+
   return {
     text,
     handleChange,
+    isFilled, 
   };
 };

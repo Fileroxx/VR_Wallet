@@ -3,9 +3,11 @@ import { StatusBar, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider } from './src/core/providers/AppProvider';
 import AppNavigator from './src/routes/routes';
+import { Provider } from 'react-redux';
+import { store } from './src/store/store';
 
 export default function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const isDarkMode = useColorScheme() === 'light';
 
   return (
     <SafeAreaProvider>
@@ -14,9 +16,13 @@ export default function App() {
         backgroundColor="transparent"
         translucent
       />
-      <AppProvider>
-        <AppNavigator />
-      </AppProvider>
+
+      <Provider store={store}>
+        <AppProvider>
+          <AppNavigator />
+        </AppProvider>
+      </Provider>
+
     </SafeAreaProvider>
   );
 }

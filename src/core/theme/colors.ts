@@ -1,4 +1,5 @@
 export const colors = {
+  transparent: 'transparent',
   blueDark: '#142995',
   greenLight: '#A5FF32',
   blueLight: '#12C2E9',

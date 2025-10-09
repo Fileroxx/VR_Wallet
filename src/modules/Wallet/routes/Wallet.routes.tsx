@@ -40,6 +40,9 @@ export default function WalletRoutes() {
           <Stack.Screen 
             name={WALLET_SCREENS.SPLASH} 
             component={Splash} 
+            options={{
+              headerShown: false
+            }}
           />
 
           <Stack.Screen 
@@ -52,12 +55,18 @@ export default function WalletRoutes() {
 
           <Stack.Screen 
             name={WALLET_SCREENS.CARD_LIST} 
-            component={CardList} 
+            component={CardList}
+            options={{
+              headerShown: false
+            }} 
           />
 
           <Stack.Screen 
             name={WALLET_SCREENS.PAYMENT} 
             component={Payment} 
+            options={{
+              headerShown: false
+            }}
           />
       </Stack.Navigator>
   );
