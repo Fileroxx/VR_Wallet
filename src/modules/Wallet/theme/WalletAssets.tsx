@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useThemeColors } from '../../../core/theme/useThemeColors';
@@ -30,6 +30,8 @@ export const WalletAssetTop = ({ animated = false }: AssetProps) => {
         left.value = withTiming(-100, { duration: 600, easing: Easing.out(Easing.quad) });
         opacity.value = withTiming(0.2, { duration: 600, easing: Easing.out(Easing.quad) });
       }
+     
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [animated])
   );
 

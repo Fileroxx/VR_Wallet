@@ -1,4 +1,3 @@
-import React from 'react';
 import { Animated, View } from 'react-native';
 import { Background } from '../../theme/WalletBackground';
 import { Container } from '../../../../components/Container/Container';

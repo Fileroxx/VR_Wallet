@@ -36,6 +36,7 @@ export const useCardList = () => {
         number: c.number,
         validity: c.validate,
       })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [cards]
   );
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { TouchableOpacity, TouchableOpacityProps, ViewStyle } from 'react-native';
 import { styles } from './Button.styles';
 import { useThemeColors } from '../../core/theme/useThemeColors';

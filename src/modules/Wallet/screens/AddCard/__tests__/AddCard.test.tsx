@@ -1,6 +1,4 @@
-import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
-import { Text } from 'react-native';
 import AddCard from '../AddCard';
 import { useAddCard } from '../AddCard.hook';
 import { WALLET_SCREENS } from '../../../routes/Wallet.routes';

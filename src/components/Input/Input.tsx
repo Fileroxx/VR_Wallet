@@ -1,6 +1,6 @@
 import React from 'react';
 import { TextInput, View, TextInputProps } from 'react-native';
-import Svg, { SvgProps } from 'react-native-svg';
+import { SvgProps } from 'react-native-svg';
 import { InputMaskType, useInputHook } from './Input.hook';
 import { useThemeColors } from '../../core/theme/useThemeColors';
 import { Typography } from '../Typography/Typography';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { render } from '@testing-library/react-native';
 import { View, Text } from 'react-native';
 import { Grid } from '../Grid';
@@ -71,7 +70,7 @@ describe('Grid Component', () => {
       : [child?.props.style];
     const merged = Object.assign({}, ...styleArray);
 
-    expect(merged.paddingHorizontal).toBe(6); // gap / 2
+    expect(merged.paddingHorizontal).toBe(6);
     expect(merged.backgroundColor).toBe('red');
   });
 

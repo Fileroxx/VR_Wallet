@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import { TouchableOpacity, ActivityIndicator, Text } from 'react-native';
 import CardList from '../CardList';

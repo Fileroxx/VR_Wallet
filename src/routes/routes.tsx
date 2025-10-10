@@ -1,4 +1,3 @@
-import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { getModuleByName } from '../core/modules/moduleRegistry';
 import { AppTheme } from '../core/theme/App.theme';

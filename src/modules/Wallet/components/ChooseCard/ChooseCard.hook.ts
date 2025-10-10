@@ -1,6 +1,6 @@
 import { useReducer, useMemo, useCallback, useState, useEffect } from 'react';
 import { Platform, UIManager, Dimensions, LayoutAnimation } from 'react-native';
-import Animated, {
+import {
   Easing,
   useSharedValue,
   withSpring,
@@ -104,6 +104,7 @@ export const useChooseCard = (
         runOnJS(selectCard)();
       }
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [cardState.state]
   );
 
@@ -135,6 +136,7 @@ export const useChooseCard = (
         if (finished) runOnJS(resetLayout)();
       }
     );
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardState.selectedId]);
 
   const animatedTranslateY = useAnimatedStyle(() => ({

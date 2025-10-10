@@ -1,6 +1,4 @@
-import React from 'react';
 import { render, fireEvent, act } from '@testing-library/react-native';
-import { Text } from 'react-native';
 import { ChooseCard, type ChooseCardProps } from '../ChooseCard';
 import { CardState, useChooseCard } from '../ChooseCard.hook';
 
