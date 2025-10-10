@@ -10,7 +10,8 @@
     "test": "jest --watchAll",
     "build:e2e": "detox build --configuration android.emu.debug",
     "test:e2e": "detox test --configuration android.emu.debug",
-    "server": "json-server --watch data/db.json --port 3001"
+    "server": "json-server --watch data/db.json --port 3001",
+    "release": "cd android && ./gradlew assembleRelease"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.81.4",

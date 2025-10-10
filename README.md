@@ -1,97 +1,149 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# WalletVR
 
-# Getting Started
+Desafio Técnico - Aplicativo de **carteira virtual** desenvolvido em **React Native**, com arquitetura modular e integração com **JSON Server** para simular operações de cadastro e listagem de cartões.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## Tecnologias
+- **React Native 0.81.4**
+- **React Navigation v7**
+- **Redux Toolkit**
+- **Axios**
+- **Reanimated**
+- **Vector Icons**
+- **JSON Server** (mock de API)
+- **Jest + Detox** (testes unitários e E2E)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+---
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Requisitos de Instalação
 
-```sh
-# Using npm
+Antes de iniciar, verifique se você possui instalado:
+
+- **Node.js ≥ 20**
+- **Java JDK 17**
+- **Android SDK 36** (para builds Android)
+- **Gradle 8.14.3**
+- **Yarn ou NPM**
+- **Emulador Android** configurado (ou dispositivo físico)
+
+---
+
+## Instalação
+
+```bash
+# Clonar o repositório
+git clone https://github.com/Fileroxx/VR_Wallet
+cd VR_Wallet
+
+# Instalar dependências
+npm install
+```
+
+---
+
+## Execução do Projeto
+
+### 1. Iniciar o servidor fake (JSON Server)
+O servidor simula uma API REST local com os endpoints de cartões (`/cards`).
+
+```bash
+npm run server
+```
+Por padrão, ele roda em:  
+`http://localhost:3001/cards`
+
+---
+
+### 2. Rodar o Metro Bundler (React Native)
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+### 3. Executar no Android
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+### 4. Executar no iOS
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Testes
 
-## Step 3: Modify your app
+- **Unit Tests** (Jest)
+  ```bash
+  npm test
+  ```
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## APK
+**Gerar APK Release do app**
+```bash
+npm run release
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 🗂 Estrutura de Pastas
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+```
+src/
+ ├─ components/        # Componentes globais (Button, Typography, Grid, etc.)
+ ├─ core/
+ │   ├─ theme/         # Cores, tokens e hooks de tema
+ │   └─ utils/         # Funções e helpers reutilizáveis
+ ├─ modules/
+ │   └─ Wallet/        # Módulo principal da aplicação
+ │       ├─ components/  # Componentes específicos (Card, ChooseCard, etc.)
+ │       ├─ screens/     # Telas (Home, AddCard, CardList, Splash)
+ │       ├─ store/       # Slice e thunks do Redux
+ │       └─ types/       # Tipagens e modelos de dados
+ ├─ navigation/        # Configurações de rotas e stacks
+ ├─ store/             # Configuração global do Redux
+ └─ assets/            # Ícones e SVGs transformados via react-native-svg-transformer
 
-## Congratulations! :tada:
+data/
+ └─ db.json            # Base fake usada pelo JSON Server
+```
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## Configuração do Ambiente Android
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- **build.gradle**
+  ```gradle
+  buildToolsVersion = "36.0.0"
+  minSdkVersion = 24
+  compileSdkVersion = 36
+  targetSdkVersion = 36
+  kotlinVersion = "2.1.20"
+  ```
 
-# Troubleshooting
+- **gradle-wrapper.properties**
+  ```
+  distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+  ```
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- **Java**
+  ```
+  JDK 17
+  ```
 
-# Learn More
+---
 
-To learn more about React Native, take a look at the following resources:
+## Scripts disponíveis
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+| Script | Descrição |
+|--------|------------|
+| `npm start` | Inicia o Metro Bundler |
+| `npm run android` | Executa o app no emulador Android |
+| `npm run ios` | Executa o app no simulador iOS |
+| `npm run server` | Inicia o JSON Server (porta 3001) |
+| `npm test` | Executa os testes unitários |
+| `npm run build:e2e` | Compila o app para testes e2e |
+| `npm run test:e2e` | Executa os testes e2e via Detox |
+| `npm run release` | Gera o release (apk) da aplicação 
+---

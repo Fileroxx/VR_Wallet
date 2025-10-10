@@ -33,7 +33,6 @@ jest.mock('../../../../assets/icons/wallet_green_light_icon.svg', () => {
 import { useSplash } from '../Splash.hook';
 import Splash from '../Splash';
 
-// =============================================================
 describe('Splash Component', () => {
   beforeEach(() => {
     jest.clearAllMocks();

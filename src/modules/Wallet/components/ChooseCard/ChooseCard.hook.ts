@@ -1,5 +1,24 @@
-import { useReducer, useRef, useMemo, useCallback } from 'react';
-import { Animated, Platform, UIManager, Dimensions } from 'react-native';
+import { useReducer, useMemo, useCallback, useState, useEffect } from 'react';
+import { Platform, UIManager, Dimensions, LayoutAnimation } from 'react-native';
+import Animated, {
+  Easing,
+  useSharedValue,
+  withSpring,
+  withTiming,
+  withSequence,
+  interpolate,
+  useAnimatedStyle,
+  runOnJS,
+} from 'react-native-reanimated';
+
+export interface CardModel {
+  id: string;
+  type: 'green' | 'black';
+  title: string;
+  name: string;
+  number: string;
+  validity: string;
+}
 
 export enum CardState {
   STACKED = 'STACKED',
@@ -38,109 +57,128 @@ function cardReducer(state: CardStateModel, action: CardAction): CardStateModel 
 }
 
 export const useChooseCard = (
-  cards: {
-    id: string;
-    type: 'green' | 'black';
-    title: string;
-    name: string;
-    number: string;
-    validity: string;
-  }[],
+  cards: CardModel[],
   onSelect?: (id: string) => void
 ) => {
+  const [orderedCards, setOrderedCards] = useState<CardModel[]>(cards);
   const [cardState, dispatch] = useReducer(cardReducer, initialState);
 
-  const transition = useRef(new Animated.Value(0)).current;
-  const bounce = useRef(new Animated.Value(0)).current;
+  const transition = useSharedValue(0);
+  const bounce = useSharedValue(0);
 
-  const selectedCard = useMemo(
-    () => cards.find(c => c.id === cardState.selectedId),
+  useEffect(() => setOrderedCards(cards), [cards]);
+
+  const selectedCard = useMemo<CardModel | undefined>(
+    () => cards.find((c: CardModel) => c.id === cardState.selectedId),
     [cards, cardState.selectedId]
   );
 
-  const otherCards = useMemo(
-    () => cards.filter(c => c.id !== cardState.selectedId),
+  const otherCards = useMemo<CardModel[]>(
+    () => cards.filter((c: CardModel) => c.id !== cardState.selectedId),
     [cards, cardState.selectedId]
-  );
-
-  const triggerBounce = useCallback(() => {
-    bounce.setValue(0);
-    Animated.sequence([
-      Animated.timing(bounce, {
-        toValue: -18,
-        duration: 160,
-        useNativeDriver: true,
-      }),
-      Animated.spring(bounce, {
-        toValue: 0,
-        friction: 3,
-        tension: 80,
-        useNativeDriver: true,
-      }),
-    ]).start();
-  }, [bounce]);
-
-  const animateTo = useCallback(
-    (toValue: number, after?: () => void) => {
-      Animated.spring(transition, {
-        toValue,
-        useNativeDriver: true,
-        friction: 7,
-        tension: 60,
-      }).start(() => {
-        if (toValue === 1) triggerBounce();
-        after?.();
-      });
-    },
-    [transition, triggerBounce]
   );
 
   const handleSelect = useCallback(
     (id: string) => {
-      dispatch({ type: 'SELECT_CARD', id });
-      onSelect?.(id);
-      animateTo(1);
+      const isFromBottomList = cardState.state === CardState.STACKED;
+
+      const selectCard = () => {
+        dispatch({ type: 'SELECT_CARD', id });
+        onSelect?.(id);
+      };
+
+      if (isFromBottomList) {
+        transition.value = withTiming(
+          1,
+          { duration: 400, easing: Easing.out(Easing.cubic) },
+          () => {
+            runOnJS(selectCard)();
+            bounce.value = withSequence(
+              withSpring(-18, { damping: 7, stiffness: 150, mass: 0.3 }),
+              withSpring(4, { damping: 8, stiffness: 180, mass: 0.3 }),
+              withSpring(0, { damping: 10, stiffness: 200, mass: 0.4 })
+            );
+          }
+        );
+      } else {
+        runOnJS(selectCard)();
+      }
     },
-    [onSelect, animateTo]
+    [cardState.state]
   );
 
   const handleBackToStack = useCallback(() => {
-    animateTo(0, () => {
-      dispatch({ type: 'RESET' });
-    });
-  }, [animateTo]);
+    const resetLayout = () => {
+      if (cardState.selectedId) {
+        const id = cardState.selectedId;
+        LayoutAnimation.configureNext(
+          LayoutAnimation.create(
+            250,
+            LayoutAnimation.Types.easeInEaseOut,
+            LayoutAnimation.Properties.opacity
+          )
+        );
+        setOrderedCards((prev: CardModel[]) => {
+          const cardToMove = prev.find((c: CardModel) => c.id === id);
+          if (!cardToMove) return prev;
+          const remaining = prev.filter((c: CardModel) => c.id !== id);
+          return [cardToMove, ...remaining];
+        });
+        dispatch({ type: 'RESET' });
+      }
+    };
 
-  const translateY = transition.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, -(SCREEN_HEIGHT / 4)],
-  });
+    transition.value = withTiming(
+      0,
+      { duration: 400, easing: Easing.inOut(Easing.cubic) },
+      (finished?: boolean) => {
+        if (finished) runOnJS(resetLayout)();
+      }
+    );
+  }, [cardState.selectedId]);
 
-  const scale = transition.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1, 1.05],
-  });
+  const animatedTranslateY = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateY: interpolate(
+          transition.value,
+          [0, 1],
+          [0, -(SCREEN_HEIGHT / 4)]
+        ),
+      },
+    ],
+  }));
 
-  const opacityOthers = transition.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1, 0.75],
-  });
+  const animatedScale = useAnimatedStyle(() => ({
+    transform: [{ scale: interpolate(transition.value, [0, 1], [1, 1.05]) }],
+  }));
 
-  const bottomTranslateY = transition.interpolate({
-    inputRange: [0, 1],
-    outputRange: [50, 0],
-  });
+  const animatedBounce = useAnimatedStyle(() => ({
+    transform: [{ translateY: bounce.value }],
+  }));
+
+  const animatedOpacityOthers = useAnimatedStyle(() => ({
+    opacity: interpolate(transition.value, [0, 1], [1, 0.75]),
+  }));
+
+  const animatedBottomTranslate = useAnimatedStyle(() => ({
+    transform: [
+      { translateY: interpolate(transition.value, [0, 1], [50, 0]) },
+    ],
+  }));
 
   return {
     CardState,
     cardState,
     selectedCard,
     otherCards,
+    orderedCards,
     handleSelect,
     handleBackToStack,
-    translateY,
-    scale,
-    opacityOthers,
-    bottomTranslateY,
-    bounce,
+    animatedTranslateY,
+    animatedScale,
+    animatedBounce,
+    animatedOpacityOthers,
+    animatedBottomTranslate,
   };
 };

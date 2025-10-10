@@ -5,7 +5,7 @@ import { AppTheme } from '../core/theme/App.theme';
 
 export default function AppNavigator() {
   const isUserAuthenticated = true;
-  const currentModule = 'wallet'; // virá do Redux, Context, ou API
+  const currentModule = 'wallet';
 
   const ActiveModule = getModuleByName(currentModule);
   const ActiveRoutes = ActiveModule.routes;

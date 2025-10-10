@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, TouchableOpacity, Animated } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { Card } from '../Card/Card';
 import { Typography } from '../../../../components/Typography/Typography';
 import { useThemeColors } from '../../../../core/theme/useThemeColors';
@@ -7,38 +8,31 @@ import { Grid } from '../../../../components/Grid/Grid';
 import { styles } from './ChooseCard.styles';
 import { GridItem } from '../../../../components/Grid/GridItem/GridItem';
 import { Button } from '../../../../components/Button/Button';
-import { useChooseCard } from './ChooseCard.hook';
+import { useChooseCard, CardModel, CardState } from './ChooseCard.hook';
 
 export interface ChooseCardProps {
-  cards: {
-    id: string;
-    type: 'green' | 'black';
-    title: string;
-    name: string;
-    number: string;
-    validity: string;
-  }[];
+  cards: CardModel[];
   onSelect?: (id: string) => void;
 }
 
 export const ChooseCard = React.memo(({ cards, onSelect }: ChooseCardProps) => {
   const colors = useThemeColors();
   const {
-    CardState,
     cardState,
     selectedCard,
     otherCards,
+    orderedCards,
     handleSelect,
     handleBackToStack,
-    bounce,
-    scale,
-    opacityOthers,
-    bottomTranslateY,
+    animatedScale,
+    animatedBounce,
+    animatedOpacityOthers,
+    animatedBottomTranslate,
   } = useChooseCard(cards, onSelect);
 
   const renderStacked = () => (
     <View style={styles.stackArea}>
-      {cards.map((card, index) => (
+      {orderedCards.map((card: CardModel, index: number) => (
         <Animated.View
           key={card.id}
           style={[
@@ -66,7 +60,8 @@ export const ChooseCard = React.memo(({ cards, onSelect }: ChooseCardProps) => {
       <Animated.View
         style={[
           styles.focusCard,
-          { transform: [{ translateY: bounce }, { scale }] },
+          animatedScale,
+          animatedBounce,
         ]}
       >
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', width: '100%' }}>
@@ -77,7 +72,7 @@ export const ChooseCard = React.memo(({ cards, onSelect }: ChooseCardProps) => {
 
             <GridItem style={{ marginTop: 200 }}>
               <Button
-                onPress={() => console.log('Pagar com:', selectedCard?.id)}
+                onPress={() => console.log('pagando com o cartão:', selectedCard?.id)}
                 title="pagar com este cartão"
               />
             </GridItem>
@@ -99,10 +94,11 @@ export const ChooseCard = React.memo(({ cards, onSelect }: ChooseCardProps) => {
         <Animated.View
           style={[
             styles.bottomList,
-            { opacity: opacityOthers, transform: [{ translateY: bottomTranslateY }] },
+            animatedOpacityOthers,
+            animatedBottomTranslate,
           ]}
         >
-          {otherCards.map((card, index) => (
+          {otherCards.map((card: CardModel, index: number) => (
             <Animated.View
               key={card.id}
               style={{
