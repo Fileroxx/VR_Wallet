@@ -90,13 +90,13 @@ export const useChooseCard = (
       if (isFromBottomList) {
         transition.value = withTiming(
           1,
-          { duration: 400, easing: Easing.out(Easing.cubic) },
+          { duration: 550, easing: Easing.bezier(0.22, 1, 0.36, 1) },
           () => {
             runOnJS(selectCard)();
             bounce.value = withSequence(
-              withSpring(-18, { damping: 7, stiffness: 150, mass: 0.3 }),
-              withSpring(4, { damping: 8, stiffness: 180, mass: 0.3 }),
-              withSpring(0, { damping: 10, stiffness: 200, mass: 0.4 })
+              withTiming(-12, { duration: 180, easing: Easing.out(Easing.quad) }),
+              withSpring(3, { damping: 9, stiffness: 120, mass: 0.25 }),
+              withSpring(0, { damping: 10, stiffness: 140, mass: 0.3 })
             );
           }
         );
@@ -131,11 +131,18 @@ export const useChooseCard = (
 
     transition.value = withTiming(
       0,
-      { duration: 400, easing: Easing.inOut(Easing.cubic) },
+      { duration: 500, easing: Easing.bezier(0.65, 0, 0.35, 1) },
       (finished?: boolean) => {
-        if (finished) runOnJS(resetLayout)();
+        if (finished) {
+          bounce.value = withSequence(
+            withTiming(8, { duration: 150, easing: Easing.out(Easing.quad) }),
+            withSpring(0, { damping: 10, stiffness: 160 })
+          );
+          runOnJS(resetLayout)();
+        }
       }
     );
+
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardState.selectedId]);
 

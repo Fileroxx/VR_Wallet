@@ -5,3 +5,9 @@ export interface Card {
   cvv: string;
   name: string;
 }
+
+export enum AddCardStep {
+  FORM = 'FORM',
+  SUCCESS = 'SUCCESS',
+  ERROR = 'ERROR',
+}
