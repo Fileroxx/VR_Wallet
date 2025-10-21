@@ -38,6 +38,12 @@ cd VR_Wallet
 
 # Instalar dependências
 npm install
+
+# Instalar o pod para IOS
+cd ios
+pod install
+cd ..
+
 ```
 
 ---
